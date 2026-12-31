@@ -4,8 +4,8 @@ An AI-powered career gap auditor and upskilling roadmap generator built with **F
 
 ## 🌐 Live Demo
 - **Frontend (Vercel):** `<apna-vercel-live-link-yahan-daalo>`
-- **Backend API (Render):** `https://ai-career-advisor-1-uh88.onrender.com`
-- **API Docs (Swagger UI):** `https://ai-career-advisor-1-uh88.onrender.com/docs`
+- **Backend API (Render):** https://ai-career-advisor-1-uh88.onrender.com
+- **API Docs (Swagger UI):** https://ai-career-advisor-1-uh88.onrender.com/docs
 
 ## 🛠️ Tech Stack
 - **Backend:** FastAPI, Python, Pydantic, Uvicorn
