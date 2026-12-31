@@ -138,7 +138,7 @@ def analyze_skills_pipeline(
             "roadmap_note": (
                 f"### 📌 Profile Reality-Check & Diagnosis\n"
                 f"⚠️ **Live Groq LLM Handshake Issue.**\n\n"
-                f"**Actual Error:** `{groq_error}`\n\n"
+                f"Our AI analysis service is temporarily busy. Please try again in a minute.\n\n"
                 f"Evaluation for **{target_role}** requires an active Groq API connection. Please check Render Environment Variables.\n\n"
                 f"### ⚠️ Critical Missing Skills & Domain Vulnerabilities\n"
                 f"• Missing live API connection to Groq pipeline.\n\n"
