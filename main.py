@@ -115,7 +115,7 @@ def analyze_skills_pipeline(
         f"{parser.get_format_instructions()}"
     )
 
-   ai_data = None
+      ai_data = None
     groq_error = "GROQ_API_KEY not found in environment variables"
     llm = get_llm()
 
