@@ -1,46 +1,31 @@
-# AI Career Advisor — SDG 8 Prototype (SDR module)
+# SkillRadar AI 🚀
 
-Working end-to-end prototype of the **Skill Deprecate Runway** KPI, built
-with LangGraph + FastAPI. This is the first of 3 planned KPIs — see
-`CLAUDE.md` for the full project context and next steps.
+An AI-powered career gap auditor and upskilling roadmap generator built with **FastAPI**, **LangGraph**, and **Groq LLM** (`openai/gpt-oss-120b`). Upload a resume (PDF/DOCX/TXT) or enter details manually to get a candid reality-check, **Skill Deprecate Runway (SDR)**, **PECC** automation protection score, **UPE** adaptability score, and a 90-day execution blueprint.
 
-## Quick start
+## 🌐 Live Demo
+- **Frontend (Vercel):** `<apna-vercel-live-link-yahan-daalo>`
+- **Backend API (Render):** `https://ai-career-advisor-1-uh88.onrender.com`
+- **API Docs (Swagger UI):** `https://ai-career-advisor-1-uh88.onrender.com/docs`
 
-```bash
-cd backend
+## 🛠️ Tech Stack
+- **Backend:** FastAPI, Python, Pydantic, Uvicorn
+- **AI / LLM Pipeline:** LangChain, LangGraph, Groq (`openai/gpt-oss-120b`)
+- **Document Parsing:** `pypdf`, `docx2txt`
+- **Deployment:** Vercel (Frontend) & Render (Backend)
+
+## ✨ Key Features
+- **Strict Priority Parsing:** Uploaded resume files automatically override manual form inputs.
+- **Structured JSON Audit:** Uses `JsonOutputParser` with Pydantic schemas to compute runway days, PECC, and UPE scores.
+- **Reality-Check Evaluation:** Flags domain mismatches honestly instead of giving generic validation.
+- **90-Day Blueprint:** Generates a phased technical upskilling roadmap in Markdown.
+
+## ⚙️ Environment Variables
+Configure the following in your `.env` or Render dashboard:
+```env
+GROQ_API_KEY=your_groq_api_key_here
+'''
+
+git clone <apna-github-repo-url>
+cd <repo-folder-name>
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8001
-```
-
-Then open `frontend/index.html` in your browser (double-click it, or run
-`python -m http.server 5500` from inside `frontend/` and visit
-`http://localhost:5500`).
-
-Try the input box with: `React 18, MERN, jQuery` — these have mocked trend
-data wired up already. Full list of demo-ready techs is served at
-`GET /known-techs`.
-
-## Test the API directly
-
-```bash
-curl -X POST http://localhost:8001/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"tech_stack": ["React 18", "jQuery", "MERN"]}'
-```
-
-## Continuing the build in VS Code with Claude Code
-
-1. Open this folder in VS Code.
-2. Install the Claude Code extension (`Ctrl+Shift+X` → search "Claude Code").
-3. Open a terminal and run `claude` (or `claude --ide`), sign in.
-4. Claude Code will read `CLAUDE.md` automatically for context — ask it to
-   build the next KPI (PECC or UPE) following the same pattern as `SDR`.
-
-Example prompt to paste into Claude Code:
-
-> Read CLAUDE.md. Now build the PECC (Portfolio Edge-Case Coverage) module
-> following the exact same pattern as the SDR module: a mocked "code
-> reviewer" agent in agents/code_reviewer.py, a graph_pecc.py wiring file,
-> and a new POST /review-portfolio endpoint in main.py. Also add a radial
-> progress chart section to frontend/index.html for the Enterprise Failure
-> Shielding Score.
+uvicorn main:app --reload
