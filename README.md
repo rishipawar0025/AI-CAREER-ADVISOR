@@ -23,7 +23,7 @@ An AI-powered career gap auditor and upskilling roadmap generator built with **F
 Configure the following in your `.env` or Render dashboard:
 ```env
 GROQ_API_KEY=your_groq_api_key_here
-'''
+```
 
 git clone <apna-github-repo-url>
 cd <repo-folder-name>
