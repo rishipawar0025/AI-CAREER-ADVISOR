@@ -25,7 +25,7 @@ Configure the following in your `.env` or Render dashboard:
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-git clone <apna-github-repo-url>
-cd <repo-folder-name>
+git clone https://github.com/rishipawar0025/AI-CAREER-ADVISOR.git
+cd ai-career-advisor
 pip install -r requirements.txt
 uvicorn main:app --reload
