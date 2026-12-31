@@ -38,7 +38,7 @@ def get_llm():
         return None
     return ChatGroq(
         groq_api_key=groq_key,
-        model_name="llama-3.1-8b-instant",
+        model_name="openai/gpt-oss-120b",
         temperature=0.2,
         max_tokens=2048
     )
