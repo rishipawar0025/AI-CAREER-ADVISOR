@@ -115,7 +115,8 @@ def analyze_skills_pipeline(
         f"{parser.get_format_instructions()}"
     )
 
-    ai_data = None
+   ai_data = None
+    groq_error = "GROQ_API_KEY not found in environment variables"
     llm = get_llm()
 
     if llm:
@@ -123,7 +124,8 @@ def analyze_skills_pipeline(
             response = llm.invoke([HumanMessage(content=prompt_text)])
             ai_data = parser.parse(response.content)
         except Exception as e:
-            print(f"❌ GROQ LLM EXCEPTION LOG: {str(e)}")
+            groq_error = str(e)
+            print(f"❌ GROQ LLM EXCEPTION LOG: {groq_error}", flush=True)
 
     if not ai_data:
         target_role = "Target Role Profile"
@@ -136,17 +138,17 @@ def analyze_skills_pipeline(
             "roadmap_note": (
                 f"### 📌 Profile Reality-Check & Diagnosis\n"
                 f"⚠️ **Live Groq LLM Handshake Issue.**\n\n"
+                f"**Actual Error:** `{groq_error}`\n\n"
                 f"Evaluation for **{target_role}** requires an active Groq API connection. Please check Render Environment Variables.\n\n"
                 f"### ⚠️ Critical Missing Skills & Domain Vulnerabilities\n"
-                f"• Missing live API connection to Groq Llama 3.3 pipeline.\n\n"
+                f"• Missing live API connection to Groq pipeline.\n\n"
                 f"### 🚀 High-Impact Technical & Domain Upskilling Roadmap\n"
                 f"Ensure `GROQ_API_KEY` is configured correctly on Render.\n\n"
                 f"### 🛠️ Strategic 90-Day Execution Blueprint\n"
-                f"• **Step 1**: Verify API key.\n"
+                f"• **Step 1**: Verify API key & model ID.\n"
                 f"• **Step 2**: Clear build cache & redeploy."
             )
         }
-
     graph_result = run_sdr_pipeline([ai_data["detected_role"]])
 
     return {
